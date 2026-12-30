@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+
+interface Props { title?: string; description?: string; overlayHeader?: boolean; }
+const { title, description = site.lead, overlayHeader = false } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.nameKo}`;
+---
+<!doctype html>
+<html lang="ko" data-theme={site.theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {site.noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href="/logo/sds-mark-color.svg" />
+    <link rel="preload" href="/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin />
+    {site.themePicker && (
+      <script is:inline>
+        try { var t = localStorage.getItem('sds-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+      </script>
+    )}
+  </head>
+  <body>
+    <header class:list={['site-header', { 'site-header--solid': !overlayHeader }]}>
+      <div class="wrap site-header__in">
+        <a class="site-header__logo" href="/" aria-label={`${site.name} 첫 화면`}>
+          <img src="/logo/sds-logo-white.svg" alt={`SDS ${site.nameEn}`} width="218" height="40" />
+        </a>
+        <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="메뉴 열기">≡</button>
+        <nav class="nav" id="site-nav" aria-label="주 메뉴">
+          {site.nav.map((n) => <a href={n.href}>{n.label}</a>)}
+          <a class="nav__join" href="/join/">Join</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer on-dark">
+      <div class="wrap site-footer__in">
+        <div>
+          <div class="site-footer__logos">
+            <img src="/logo/sds-logo-white.svg" alt={`SDS ${site.nameEn}`} width="196" height="36" />
+            <span></span>
+            <img src="/logo/knu-horizontal-white-en.png" alt="국립공주대학교 Kongju National University" width="132" height="36" />
+          </div>
+          {site.nameEn}<br />{site.affiliation}
+        </div>
+        <div>
+          {site.address.map((a) => <>{a}<br /></>)}
+          Tel. {site.tel} · <a href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+      </div>
+    </footer>
+    {site.themePicker && (
+      <div class="theme-picker" role="group" aria-label="색 보기">
+        <span>색 보기</span>
+        <button type="button" data-theme-value="concept">3안</button>
+        <button type="button" data-theme-value="hotel">1안</button>
+        <button type="button" data-theme-value="science">2안</button>
+      </div>
+    )}
+    <script is:inline>
+      (function () {
+        var btn = document.querySelector('.nav-toggle'), nav = document.getElementById('site-nav');
+        if (btn && nav) btn.addEventListener('click', function () {
+          var open = nav.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+        });
+        var root = document.documentElement, picks = document.querySelectorAll('[data-theme-value]');
+        function mark() { picks.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.themeValue === root.dataset.theme ? 'true' : 'false'); }); }
+        picks.forEach(function (b) { b.addEventListener('click', function () {
+          root.dataset.theme = b.dataset.themeValue;
+          try { localStorage.setItem('sds-theme', b.dataset.themeValue); } catch (e) {}
+          mark();
+        }); });
+        mark();
+      })();
+    </script>
+  </body>
+</html>

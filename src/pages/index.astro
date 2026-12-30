@@ -1,0 +1,153 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import research from '../data/research.json';
+import scope from '../data/scope.json';
+import projects from '../data/projects.json';
+import publications from '../data/publications.json';
+import activities from '../data/activities.json';
+import members from '../data/members.json';
+
+// 엇갈린 배치: 왼쪽 열에 01, 03 / 오른쪽 열에 02
+const staggered = [research[0], research[1], research[2]];
+---
+<Base overlayHeader>
+  <section class="hero on-dark">
+    <div class="slot slot--dark hero__photo">측정 장면 사진 또는 영상</div>
+    <div class="hero__shade"></div>
+    <div class="wrap hero__in">
+      <div class="hero__label">{site.nameEn.toUpperCase()}</div>
+      <h1>{site.headline.map((l, i) => <>{i > 0 && <br />}{l}</>)}</h1>
+      <div class="hero__row">
+        <p>{site.lead}</p>
+        <div class="hero__btns">
+          <a class="btn btn--solid" href="/research/">연구 분야 보기</a>
+          <a class="btn btn--line" href="/join/">대학원 진학 안내</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="overview on-dark">
+    <div class="wrap sec split">
+      <div><span class="lb">Overview</span></div>
+      <div>
+        <h2>{site.overview.map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>
+        <p>{site.overviewSub}</p>
+        <a class="more" href="/research/">MORE</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec split">
+    <div class="split__head">
+      <span class="lb">Research</span>
+      <h2 class="h2">연구 분야</h2>
+      <p class="sub">[분야 소개 1~2문장]</p>
+      <a class="more" href="/research/">MORE</a>
+    </div>
+    <div class="stagger">
+      {staggered.map((r) => (
+        <article class="card">
+          <div class="slot">{r.photo}</div>
+          <div class="card__no">{r.no}</div>
+          <h3>{r.title}</h3>
+          <p class="sub">{r.desc}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="surface">
+    <div class="wrap sec split">
+      <div class="split__head">
+        <span class="lb">Scope</span>
+        <h2 class="h2">칩에서 패키지,<br />시스템까지</h2>
+      </div>
+      <div class="rows">
+        {scope.map((s) => (
+          <div class="row">
+            <div><div class="row__ko">{s.ko}</div><div class="sub">{s.desc}</div></div>
+            <div class="row__en">{s.en}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="headrow">
+      <div><span class="lb">Projects</span><h2 class="h2">연구 과제</h2></div>
+      <a href="/publications/#projects">전체 과제 보기</a>
+    </div>
+    <div class="cols">
+      {projects.slice(0, 3).map((p, i) => (
+        <div class="col">
+          <div class="col__no">{String(i + 1).padStart(2, '0')}</div>
+          <div class="col__title">{p.title}</div>
+          <div class="col__meta">{p.agency} · {p.status}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap sec sec--tight-top split" id="publications">
+    <div class="split__head">
+      <span class="lb">Publications</span>
+      <h2 class="h2">최근 논문</h2>
+      <a class="more" href="/publications/">MORE</a>
+    </div>
+    <div class="rows">
+      {publications.slice(0, 3).map((p) => (
+        <div class="pub">
+          <div class="pub__year">{p.year}</div>
+          <div><div class="pub__title">{p.title}</div><div class="pub__meta">{p.authors} · {p.venue}</div></div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="surface">
+    <div class="wrap sec members">
+      <div class="slot">연구실 단체 사진</div>
+      <div class="members__text">
+        <span class="lb">Members</span>
+        <h2 class="h2">{members.professor.name} 교수와<br />석사과정 {members.masterCount}명</h2>
+        <p class="sub">학부연구생 [인원], 졸업생 [인원 · 진로]</p>
+        <div class="tiles">
+          <a href="/members/#professor">교수<span>→</span></a>
+          <a href="/members/#students">재학생<span>→</span></a>
+          <a href="/members/#alumni">졸업생<span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="headrow">
+      <div><span class="lb">Activities</span><h2 class="h2">연구실 활동</h2></div>
+      <a href="/activities/">전체 보기</a>
+    </div>
+    <div class="grid3">
+      {activities.slice(0, 3).map((a) => (
+        <article class="act">
+          <div class="slot">{a.photo}</div>
+          <div class="act__tag">{a.tag}</div>
+          <div class="act__title">{a.title}</div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap sec sec--tight-top">
+    <div class="join on-dark">
+      <div class="slot slot--dark">연구실 전경 사진</div>
+      <div class="join__shade"></div>
+      <div class="join__in">
+        <span class="lb">Join us</span>
+        <h2>{site.recruit.title.map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>
+        <a class="more" href="/join/">모집 안내 보기</a>
+      </div>
+    </div>
+  </section>
+</Base>

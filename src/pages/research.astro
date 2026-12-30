@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import research from '../data/research.json';
+import scope from '../data/scope.json';
+---
+<Base title="Research">
+  <PageHead label="Research" title="연구 분야" lead="[연구실이 다루는 문제와 접근을 2~3문장으로 소개]" />
+  <section class="wrap sec stack">
+    {research.map((r) => (
+      <article class="field">
+        <div class="slot">{r.photo}</div>
+        <div class="card">
+          <div class="card__no">{r.no}</div>
+          <h3>{r.title}</h3>
+          <p class="sub">{r.desc}</p>
+          <div class="todo">[세부 주제 3~5개, 대표 결과 그림 1장]</div>
+        </div>
+      </article>
+    ))}
+  </section>
+  <section class="surface">
+    <div class="wrap sec split">
+      <div class="split__head"><span class="lb">Scope</span><h2 class="h2">칩에서 패키지,<br />시스템까지</h2></div>
+      <div class="rows">
+        {scope.map((s) => (
+          <div class="row">
+            <div><div class="row__ko">{s.ko}</div><div class="sub">{s.desc}</div></div>
+            <div class="row__en">{s.en}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

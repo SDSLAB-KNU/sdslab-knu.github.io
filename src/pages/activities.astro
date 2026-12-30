@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import activities from '../data/activities.json';
+---
+<Base title="Activities">
+  <PageHead label="Activities" title="연구실 활동" />
+  <section class="wrap sec">
+    <div class="grid3">
+      {activities.map((a) => (
+        <article class="act">
+          <div class="slot">{a.photo}</div>
+          <div class="act__tag">{a.tag}</div>
+          <div class="act__title">{a.title}</div>
+        </article>
+      ))}
+    </div>
+    <div class="todo" style="margin-top: 40px">[현 사이트 Community의 활동 16건을 사진 원본과 함께 옮김. 사진은 게재 동의를 받은 것만]</div>
+  </section>
+</Base>

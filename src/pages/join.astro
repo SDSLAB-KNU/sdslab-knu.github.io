@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import site from '../data/site.json';
+---
+<Base title="Join">
+  <PageHead label="Join us" title={site.recruit.title.join(' ')} lead={site.recruit.always} />
+  <section class="wrap sec stack">
+    <div class="split">
+      <div class="split__head"><span class="lb">Who</span><h2 class="h2">인재상</h2></div>
+      <div class="todo">[연구실이 바라는 인재상: 태도, 미리 들었으면 하는 과목, 관심 분야]</div>
+    </div>
+    <div class="split">
+      <div class="split__head"><span class="lb">What</span><h2 class="h2">얻는 것</h2></div>
+      <div class="todo">[연구실에 들어오면 얻는 것: 과제 경험, 진로, 장비와 소프트웨어]</div>
+    </div>
+    <div class="split">
+      <div class="split__head"><span class="lb">How</span><h2 class="h2">지원 방법</h2></div>
+      <div class="card">
+        <div class="todo">[모집 대상, 지원 방법, 일정]</div>
+        <p class="sub">문의: {site.address[1]} · Tel. {site.tel} · <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

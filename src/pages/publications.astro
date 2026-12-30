@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import publications from '../data/publications.json';
+import projects from '../data/projects.json';
+
+const years = [...new Set(publications.map((p) => p.year))].sort((a, b) => b - a);
+---
+<Base title="Publications">
+  <PageHead label="Publications" title="논문과 과제" />
+  <section class="wrap sec stack">
+    {years.map((y) => (
+      <div class="split">
+        <div class="split__head"><h2 class="h2">{y}</h2></div>
+        <div class="rows">
+          {publications.filter((p) => p.year === y).map((p) => (
+            <div class="pub">
+              <div><div class="pub__title">{p.title}</div><div class="pub__meta">{p.authors} · {p.venue}</div></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+    <div class="todo">[논문 목록 정리본을 받아 2013년부터 채움: 저자 전원, 제목, 학술지명, 권·호·쪽, 게재 연월, DOI]</div>
+  </section>
+  <section class="surface" id="projects">
+    <div class="wrap sec">
+      <div class="headrow"><div><span class="lb">Projects</span><h2 class="h2">연구 과제</h2></div></div>
+      <div class="rows">
+        {projects.map((p) => (
+          <div class="pub">
+            <div><div class="pub__title">{p.title}</div><div class="pub__meta">{p.agency} · {p.status}</div></div>
+          </div>
+        ))}
+      </div>
+      <div class="todo" style="margin-top: 28px">[과제 목록(진행·종료)과 공개 범위를 확인한 뒤 채움]</div>
+    </div>
+  </section>
+</Base>

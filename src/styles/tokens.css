@@ -1,0 +1,46 @@
+/* 색과 모양은 이 파일 한 곳에서 정한다.
+   기본 톤은 src/data/site.json 의 "theme" 값(concept | hotel | science).
+   concept = 3안 구상안, hotel = 1안 호텔 톤, science = 2안 이과 톤 */
+:root,
+[data-theme='concept'] {
+  --dark: #0f1a3a;          /* 어두운 면: 첫 화면, 하단 */
+  --band: #0f1a3a;          /* 개요 띠 */
+  --dark-photo: #1b2a55;    /* 어두운 면 위 사진 자리 */
+  --brand: #012c7f;         /* 로고 남색: 링크, 강조 */
+  --acc-d: #d9b25a;         /* 어두운 면의 표지·점 */
+  --acc-l: #7a5c0e;         /* 밝은 면의 표지·번호 */
+  --surface: #f3efea;       /* 밝은 띠 바탕 */
+  --tint: #e6e0d6;          /* 사진 자리, 카드 */
+  --line: #d8d2c8;
+  --ink: #1e2126;
+  --sub: #4a4d52;
+  --on-dark-sub: #e9e4db;
+  --btn-bg: #ffffff;
+  --btn-ink: #0f1a3a;
+  --r-card: 8px;
+  --r-btn: 4px;
+  --font-en: 'Jost', 'Pretendard', sans-serif;
+}
+[data-theme='hotel'] {
+  --band: #0e2264;
+  --r-card: 0px;
+  --r-btn: 0px;
+}
+[data-theme='science'] {
+  --dark: #08163f;
+  --band: #0e2264;
+  --dark-photo: #14265e;
+  --acc-d: #c7d3f2;
+  --acc-l: #1f5fe0;
+  --surface: #f2f4f7;
+  --tint: #e3e8f0;
+  --line: #d0d5dd;
+  --ink: #101828;
+  --sub: #475467;
+  --on-dark-sub: #c7d3f2;
+  --btn-bg: #1f5fe0;
+  --btn-ink: #ffffff;
+  --r-card: 20px;
+  --r-btn: 999px;
+  --font-en: 'Pretendard', sans-serif;
+}

@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import resources from '../data/resources.json';
+---
+<Base title="Resources">
+  <PageHead label="Resources" title="장비와 소프트웨어" />
+  <section class="wrap sec stack">
+    <div class="split">
+      <div class="split__head"><span class="lb">Software</span><h2 class="h2">소프트웨어</h2></div>
+      <div class="chips">{resources.software.map((s) => <span class="chip">{s}</span>)}</div>
+    </div>
+    <div class="split">
+      <div class="split__head"><span class="lb">Equipment</span><h2 class="h2">장비</h2></div>
+      <div class="todo">{resources.equipment}</div>
+    </div>
+    <div class="split">
+      <div class="split__head"><span class="lb">Curriculum</span><h2 class="h2">커리큘럼</h2></div>
+      <div class="todo">{resources.curriculum}</div>
+    </div>
+  </section>
+</Base>

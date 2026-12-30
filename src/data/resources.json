@@ -1,0 +1,10 @@
+{
+  "software": [
+    "Cadence Package",
+    "Cadence PowerSI",
+    "ANSYS HFSS",
+    "Keysight ADS"
+  ],
+  "equipment": "[장비 목록: 장비명, 모델, 용도]",
+  "curriculum": "[커리큘럼 자료]"
+}

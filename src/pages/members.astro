@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import members from '../data/members.json';
+const prof = members.professor;
+---
+<Base title="Members">
+  <PageHead label="Members" title="구성원" />
+  <section class="wrap sec" id="professor">
+    <div class="headrow"><div><span class="lb">Professor</span><h2 class="h2">교수</h2></div></div>
+    <div class="field">
+      <div class="slot" style="aspect-ratio: 4 / 5; max-width: 360px">프로필 사진</div>
+      <div class="card">
+        <h3>{prof.name} {prof.role}</h3>
+        <p class="sub">세부전공: {prof.field}</p>
+        <p class="sub">연구실: {prof.office} · Tel. {prof.tel}</p>
+        <p class="sub"><a href={`mailto:${prof.email}`}>{prof.email}</a></p>
+        <div class="todo">[학력, 경력, 수상: 게재 범위 확인 뒤 채움]</div>
+      </div>
+    </div>
+  </section>
+  <section class="surface" id="students">
+    <div class="wrap sec">
+      <div class="headrow"><div><span class="lb">Students</span><h2 class="h2">재학생</h2></div></div>
+      <div class="people">
+        {members.students.map((s) => (
+          <div class="person">
+            <div class="slot">프로필 사진</div>
+            <strong>{s.name}</strong>
+            <span>{s.course} · {s.since}</span>
+          </div>
+        ))}
+      </div>
+      <div class="todo" style="margin-top: 28px">{members.undergrad} · 이름과 사진은 본인 동의를 받은 뒤 올림</div>
+    </div>
+  </section>
+  <section class="wrap sec" id="alumni">
+    <div class="headrow"><div><span class="lb">Alumni</span><h2 class="h2">졸업생</h2></div></div>
+    <div class="todo">{members.alumni}</div>
+  </section>
+</Base>

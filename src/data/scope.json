@@ -1,0 +1,17 @@
+[
+  {
+    "ko": "신호 무결성",
+    "en": "Signal Integrity",
+    "desc": "[설명 한 줄]"
+  },
+  {
+    "ko": "전원 무결성",
+    "en": "Power Integrity",
+    "desc": "[설명 한 줄]"
+  },
+  {
+    "ko": "모델링 및 시뮬레이션",
+    "en": "Modeling & Simulation",
+    "desc": "[설명 한 줄]"
+  }
+]
