@@ -1,10 +1,15 @@
 ---
 import '../styles/global.css';
 import site from '../data/site.json';
+import RecruitPanel from '../components/RecruitPanel.astro';
 
 interface Props { title?: string; description?: string; overlayHeader?: boolean; }
 const { title, description = site.lead, overlayHeader = false } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.nameKo}`;
+const path = Astro.url.pathname;
+const pageUrl = new URL(path, Astro.site).href;
+const ogImage = new URL('/og.png', Astro.site).href;
+const onJoin = path.startsWith('/join');
 ---
 <!doctype html>
 <html lang="ko" data-theme={site.theme}>
@@ -14,6 +19,15 @@ const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.nam
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     {site.noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={pageUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={`${site.name} ${site.nameKo}`} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0f1a3a" />
     <link rel="icon" type="image/svg+xml" href="/logo/sds-mark-color.svg" />
     <link rel="preload" href="/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin />
     {site.themePicker && (
@@ -23,6 +37,7 @@ const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.nam
     )}
   </head>
   <body>
+    <a class="skip" href="#main">본문으로 건너뛰기</a>
     <header class:list={['site-header', { 'site-header--solid': !overlayHeader }]}>
       <div class="wrap site-header__in">
         <a class="site-header__logo" href="/" aria-label={`${site.name} 첫 화면`}>
@@ -30,12 +45,12 @@ const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.nam
         </a>
         <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="메뉴 열기">≡</button>
         <nav class="nav" id="site-nav" aria-label="주 메뉴">
-          {site.nav.map((n) => <a href={n.href}>{n.label}</a>)}
-          <a class="nav__join" href="/join/">Join</a>
+          {site.nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+          <a class="nav__join" href="/join/" data-open-recruit aria-current={onJoin ? 'page' : undefined}>Join</a>
         </nav>
       </div>
     </header>
-    <main>
+    <main id="main">
       <slot />
     </main>
     <footer class="site-footer on-dark">
@@ -46,7 +61,7 @@ const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.nam
             <span></span>
             <img src="/logo/knu-horizontal-white-en.png" alt="국립공주대학교 Kongju National University" width="132" height="36" />
           </div>
-          {site.nameEn}<br />{site.affiliation}
+          {site.nameKo} · {site.nameEn}<br />{site.affiliation}
         </div>
         <div>
           {site.address.map((a) => <>{a}<br /></>)}
@@ -54,12 +69,21 @@ const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.nam
         </div>
       </div>
     </footer>
+    {!onJoin && (
+      <dialog class="recruit" id="recruit" aria-labelledby="recruit-title">
+        <form method="dialog"><button class="recruit__close" type="submit" aria-label="모집 안내 닫기">×</button></form>
+        <RecruitPanel titleId="recruit-title" />
+        <p class="recruit__foot"><a href="/join/">모집 안내 쪽으로 가기</a></p>
+      </dialog>
+    )}
     {site.themePicker && (
-      <div class="theme-picker" role="group" aria-label="색 보기">
-        <span>색 보기</span>
-        <button type="button" data-theme-value="concept">3안</button>
-        <button type="button" data-theme-value="hotel">1안</button>
-        <button type="button" data-theme-value="science">2안</button>
+      <div class="theme-picker" aria-label="시안 보기">
+        <div role="group" aria-label="색 보기">
+          <span>색 보기</span>
+          <button type="button" data-theme-value="concept">3안</button>
+          <button type="button" data-theme-value="hotel">1안</button>
+          <button type="button" data-theme-value="science">2안</button>
+        </div>
       </div>
     )}
     <script is:inline>
@@ -78,6 +102,18 @@ const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.nam
           mark();
         }); });
         mark();
+        // 모집 안내 팝업: data-open-recruit 가 붙은 링크를 누르면 연다. 스크립트가 꺼져 있으면 링크대로 /join/ 으로 간다.
+        var dlg = document.getElementById('recruit');
+        if (dlg && typeof dlg.showModal === 'function') {
+          document.querySelectorAll('[data-open-recruit]').forEach(function (a) { a.addEventListener('click', function (e) {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+            e.preventDefault();
+            if (nav && nav.classList.contains('is-open')) { nav.classList.remove('is-open'); if (btn) btn.setAttribute('aria-expanded', 'false'); }
+            dlg.showModal();
+            dlg.scrollTop = 0;
+          }); });
+          dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+        }
       })();
     </script>
   </body>

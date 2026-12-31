@@ -22,7 +22,7 @@ const staggered = [research[0], research[1], research[2]];
         <p>{site.lead}</p>
         <div class="hero__btns">
           <a class="btn btn--solid" href="/research/">연구 분야 보기</a>
-          <a class="btn btn--line" href="/join/">대학원 진학 안내</a>
+          <a class="btn btn--line" href="/join/" data-open-recruit>대학원 진학 안내</a>
         </div>
       </div>
     </div>
@@ -146,7 +146,8 @@ const staggered = [research[0], research[1], research[2]];
       <div class="join__in">
         <span class="lb">Join us</span>
         <h2>{site.recruit.title.map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>
-        <a class="more" href="/join/">모집 안내 보기</a>
+        <p class="join__always">{site.recruit.always}</p>
+        <a class="more" href="/join/" data-open-recruit>모집 안내 보기</a>
       </div>
     </div>
   </section>

@@ -2,10 +2,14 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import site from '../data/site.json';
+import RecruitPanel from '../components/RecruitPanel.astro';
 ---
 <Base title="Join">
-  <PageHead label="Join us" title={site.recruit.title.join(' ')} lead={site.recruit.always} />
-  <section class="wrap sec stack">
+  <PageHead label="Join us" title="모집 안내" lead={site.recruit.always} />
+  <section class="wrap sec sec--panel">
+    <div class="rc-frame"><RecruitPanel titleId="join-recruit" /></div>
+  </section>
+  <section class="wrap sec sec--tight-top stack">
     <div class="split">
       <div class="split__head"><span class="lb">Who</span><h2 class="h2">인재상</h2></div>
       <div class="todo">[연구실이 바라는 인재상: 태도, 미리 들었으면 하는 과목, 관심 분야]</div>
@@ -15,9 +19,9 @@ import site from '../data/site.json';
       <div class="todo">[연구실에 들어오면 얻는 것: 과제 경험, 진로, 장비와 소프트웨어]</div>
     </div>
     <div class="split">
-      <div class="split__head"><span class="lb">How</span><h2 class="h2">지원 방법</h2></div>
+      <div class="split__head"><span class="lb">When</span><h2 class="h2">대학원 원서 접수</h2></div>
       <div class="card">
-        <div class="todo">[모집 대상, 지원 방법, 일정]</div>
+        <div class="todo">[학기별 원서 접수 일정과 모집 요강 링크]</div>
         <p class="sub">문의: {site.address[1]} · Tel. {site.tel} · <a href={`mailto:${site.email}`}>{site.email}</a></p>
       </div>
     </div>

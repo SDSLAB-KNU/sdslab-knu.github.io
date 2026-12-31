@@ -1,0 +1,86 @@
+---
+// 모집 안내 한 장. 팝업(Base.astro)과 Join 쪽이 같은 내용을 쓴다.
+// 문구는 src/data/recruit.json, 모양은 global.css 의 .rc (색은 tokens.css 를 따른다)
+import site from '../data/site.json';
+import recruit from '../data/recruit.json';
+
+interface Props { titleId: string; }
+const { titleId } = Astro.props;
+const benefits = recruit.showDraft ? recruit.benefits.draft : recruit.benefits.items;
+const no = (i: number) => String(i + 1).padStart(2, '0');
+const mailHref = `mailto:${site.email}?subject=${encodeURIComponent('[SDSLAB] 진학 상담 문의')}`;
+---
+<div class="rc">
+  <header class="rc__head">
+    <div class="rc__headtext">
+      <p class="rc__badge"><span class="rc__lab">{site.nameKo}</span>{recruit.badge}</p>
+      <h2 class="rc__title" id={titleId}>{recruit.title.map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>
+      <p class="rc__lead">{recruit.lead}</p>
+      <a class="rc__btn rc__headbtn" href={mailHref}>메일로 문의하기</a>
+    </div>
+    <img class="rc__logo" src="/logo/sds-logo-white.svg" alt={`SDS ${site.nameEn}`} width="174" height="32" />
+  </header>
+
+  <div class="rc__body">
+    <div class="rc__main">
+      <section class="rc__sec">
+        <h3 class="rc__pill" data-en="Who">모집 대상</h3>
+        <dl class="rc__rows">
+          {recruit.tracks.map((t) => (
+            <div class="rc__row">
+              <dt>{t.name}</dt>
+              <dd>{t.desc}</dd>
+              <span class="rc__en" aria-hidden="true">{t.en}</span>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section class="rc__sec">
+        <h3 class="rc__pill" data-en="How">합류 방법</h3>
+        <ol class="rc__steps">
+          {recruit.steps.map((s, i) => (
+            <li>
+              <span class="rc__no" aria-hidden="true">{no(i)}</span>
+              <strong>{s.title}</strong>
+              <span class="rc__desc">{s.desc}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="rc__sec rc__two">
+        <div>
+          <h3 class="rc__h">{recruit.program.title}</h3>
+          <ul>{recruit.program.items.map((t) => <li>{t}</li>)}</ul>
+          <p class="rc__note">※ {recruit.program.note}</p>
+        </div>
+        <div>
+          <h3 class="rc__h">{recruit.benefits.title}</h3>
+          <ul>{benefits.map((t) => <li>{t}</li>)}</ul>
+          {recruit.showDraft && <p class="rc__note">※ {recruit.benefits.draftNote}</p>}
+        </div>
+      </section>
+    </div>
+
+    <aside class="rc__side">
+      <section>
+        <h3 class="rc__pill" data-en="Contact">{recruit.consult.title}</h3>
+        <p class="rc__big">{recruit.consult.big}</p>
+        <p class="rc__desc">{recruit.consult.desc}</p>
+        <p class="rc__contact">
+          <a href={`mailto:${site.email}`}>{site.email}</a><br />
+          Tel. {site.tel}
+        </p>
+        <a class="rc__btn" href={mailHref}>메일로 문의하기</a>
+      </section>
+      <div class="rc__x" aria-hidden="true">×</div>
+      <section>
+        <h3 class="rc__pill" data-en="Visit">{recruit.visit.title}</h3>
+        <p class="rc__big">{recruit.visit.big}</p>
+        <p class="rc__desc">{recruit.visit.desc}</p>
+        <p class="rc__contact">{site.address[1]}</p>
+      </section>
+    </aside>
+  </div>
+</div>
