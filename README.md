@@ -34,4 +34,5 @@ npm run dev
 
 ## 글꼴과 로고
 - Pretendard, Jost: SIL Open Font License 1.1 (`public/fonts/` 에 라이선스 글 포함)
+- Pretendard 는 나눠 받는 판(조각 92개, `public/fonts/pretendard/`, 규칙은 `src/styles/pretendard.css`)을 써서 화면에 쓰인 글자가 든 조각만 내려받는다.
 - 대학 로고는 모양과 색을 바꾸지 않고 쓴다.
